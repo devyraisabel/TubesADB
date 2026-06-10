@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}CLO3 · Rekomendasi Strategis{% endblock %}
+{% block content %}
+<section class="hero card green-soft">
+  <div>
+    <p class="eyebrow">Keputusan akhir</p>
+    <h3>{{ best['Scenario'] }}</h3>
+    <p>Skenario ini menjadi rekomendasi utama karena memiliki final score tertinggi serta mampu menurunkan biaya, waktu, konsumsi BBM, dan late risk secara bersamaan.</p>
+  </div>
+  <div class="decision-box light">
+    <span>Cost saving</span>
+    <strong>{{ best['Cost Saving %']|pct }}</strong>
+    <p>Final score: {{ '%.3f'|format(best['Final Score']) }}</p>
+  </div>
+</section>
+
+<section class="grid-3">
+  <div class="card recommendation"><span>01</span><h3>Optimasi rute harian</h3><p>Terapkan CVRP untuk menentukan urutan kunjungan kendaraan berdasarkan jarak, demand, dan kapasitas kendaraan.</p></div>
+  <div class="card recommendation"><span>02</span><h3>Off-peak scheduling</h3><p>Pindahkan pengiriman non-prioritas ke jam yang lebih rendah kemacetan agar travel time lebih konsisten.</p></div>
+  <div class="card recommendation"><span>03</span><h3>Konsolidasi order</h3><p>Gabungkan order dalam cluster pelanggan yang berdekatan untuk meningkatkan pemanfaatan kendaraan.</p></div>
+</section>
+
+<section class="card">
+  <h3>Policy matrix</h3>
+  <table>
+    <thead><tr><th>Kondisi</th><th>Kebijakan</th><th>Dampak yang diharapkan</th></tr></thead>
+    <tbody>
+    {% for p in policy_matrix %}
+      <tr><td><strong>{{ p.condition }}</strong></td><td>{{ p.policy }}</td><td>{{ p.impact }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h3>Kesimpulan manajerial</h3>
+  <p>QuickSend sebaiknya tidak hanya mengurangi jarak tempuh, tetapi juga memperhatikan kemacetan, konsolidasi order, dan prioritas pelanggan. Dashboard ini dapat dipakai sebagai alat bantu pengambilan keputusan harian untuk memilih skenario distribusi paling sesuai dengan kondisi operasional.</p>
+</section>
+{% endblock %}

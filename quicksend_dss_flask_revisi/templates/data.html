@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Data Operasional{% endblock %}
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <h3>Ringkasan berdasarkan depot terdekat</h3>
+    <table>
+      <thead><tr><th>Depot</th><th>Orders</th><th>Demand</th><th>Avg Distance</th><th>Total Cost</th></tr></thead>
+      <tbody>
+      {% for d in depot_summary %}
+        <tr><td><strong>{{ d.Nearest_Depot_Name }}</strong></td><td>{{ d.Orders }}</td><td>{{ '%.0f'|format(d.Total_Demand) }}</td><td>{{ '%.1f'|format(d.Avg_Distance) }} km</td><td>{{ d.Total_Cost|rupiah }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Ringkasan berdasarkan traffic level</h3>
+    <table>
+      <thead><tr><th>Traffic</th><th>Orders</th><th>Avg Cost</th><th>Avg Time</th><th>Late Risk</th></tr></thead>
+      <tbody>
+      {% for t in traffic_summary %}
+        <tr><td><strong>{{ t.Traffic_Level }}</strong></td><td>{{ t.Orders }}</td><td>{{ t.Avg_Cost|rupiah }}</td><td>{{ '%.1f'|format(t.Avg_Time) }} menit</td><td>{{ t.Late_Risk|pct }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Contoh data pengiriman</h3>
+  <div class="table-scroll">
+    <table class="wide-table">
+      <thead><tr><th>Order</th><th>Customer</th><th>Demand</th><th>Vehicle</th><th>Distance</th><th>Time</th><th>Traffic</th><th>Priority</th><th>Cost</th></tr></thead>
+      <tbody>
+      {% for r in sample_rows %}
+        <tr><td>{{ r.Order_ID }}</td><td>{{ r.Customer_ID }}</td><td>{{ r.Demand }}</td><td>{{ r.Vehicle_ID }}</td><td>{{ '%.1f'|format(r.Distance) }}</td><td>{{ '%.1f'|format(r.Travel_Time) }}</td><td>{{ '%.2f'|format(r.Traffic_Index) }}</td><td>{{ r.Priority_Level }}</td><td>{{ r.Delivery_Cost|rupiah }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

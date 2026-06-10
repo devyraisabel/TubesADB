@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}What-if Analysis · Perbandingan Skenario{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="section-head"><h3>Ranking skenario keputusan</h3><span class="tag green">Terbaik: {{ best['Scenario'] }}</span></div>
+  <table class="wide-table">
+    <thead>
+      <tr>
+        <th>Scenario</th><th>Total Cost</th><th>Avg Cost</th><th>Avg Time</th><th>Utilization</th><th>Late Risk</th><th>Cost Saving</th><th>Final Score</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for s in scenarios %}
+      <tr>
+        <td><strong>{{ s['Scenario'] }}</strong><br><small>{{ s['Policy'] }}</small></td>
+        <td>{{ s['Total Delivery Cost']|rupiah }}</td>
+        <td>{{ s['Average Delivery Cost']|rupiah }}</td>
+        <td>{{ '%.1f'|format(s['Average Travel Time']) }}</td>
+        <td>{{ s['Vehicle Utilization']|pct }}</td>
+        <td>{{ s['Late Risk Rate']|pct }}</td>
+        <td>{{ s['Cost Saving %']|pct }}</td>
+        <td>{{ '%.3f'|format(s['Final Score']) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h3>Cost saving</h3>
+    {% for s in scenarios %}
+    <div class="bar-row">
+      <div><strong>{{ s['Scenario'] }}</strong><span>{{ s['Cost Saving %']|pct }}</span></div>
+      <div class="bar"><i style="width: {{ s.saving_width }}%"></i></div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="card">
+    <h3>Weighted decision score</h3>
+    {% for s in scenarios %}
+    <div class="bar-row score">
+      <div><strong>{{ s['Scenario'] }}</strong><span>{{ '%.3f'|format(s['Final Score']) }}</span></div>
+      <div class="bar"><i style="width: {{ s.score_width }}%"></i></div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card">
+  <h3>Interpretasi what-if</h3>
+  <p>Skenario gabungan CVRP, off-peak, dan konsolidasi order memberikan hasil paling baik karena menyelesaikan tiga sumber masalah sekaligus: urutan rute, pengaruh kemacetan, dan kapasitas kendaraan yang belum termanfaatkan optimal.</p>
+</section>
+{% endblock %}

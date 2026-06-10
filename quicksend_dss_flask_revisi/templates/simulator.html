@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Simulator Keputusan Operasional{% endblock %}
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <h3>Input kondisi operasional</h3>
+    <form method="post" class="form-grid">
+      <label>Tingkat kemacetan
+        <select name="traffic" required>
+          <option value="rendah">Rendah</option>
+          <option value="sedang">Sedang</option>
+          <option value="tinggi">Tinggi</option>
+        </select>
+      </label>
+      <label>Utilisasi kendaraan
+        <select name="utilization" required>
+          <option value="tinggi">Tinggi</option>
+          <option value="sedang">Sedang</option>
+          <option value="rendah">Rendah</option>
+        </select>
+      </label>
+      <label>Prioritas order
+        <select name="priority" required>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+      </label>
+      <label>Risiko keterlambatan
+        <select name="late_risk" required>
+          <option value="rendah">Rendah</option>
+          <option value="sedang">Sedang</option>
+          <option value="tinggi">Tinggi</option>
+        </select>
+      </label>
+      <button type="submit">Tentukan skenario</button>
+    </form>
+  </div>
+  <div class="card result-card">
+    <h3>Hasil rekomendasi</h3>
+    {% if result %}
+      <span class="tag green">Rekomendasi</span>
+      <h2>{{ result.scenario }}</h2>
+      <p>{{ result.reason }}</p>
+      <div class="callout">{{ result.policy }}</div>
+    {% else %}
+      <p>Isi kondisi operasional di sebelah kiri, lalu klik tombol untuk mendapatkan rekomendasi skenario.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="card">
+  <h3>Logika keputusan</h3>
+  <p>Simulator memberi prioritas pada skenario S4 jika kemacetan tinggi, utilisasi rendah, dan risiko keterlambatan tinggi. Jika masalah dominan hanya kemacetan, sistem memilih S2. Jika masalah dominan utilisasi, sistem memilih S3. Jika kondisi relatif stabil, CVRP dasar S1 sudah cukup.</p>
+</section>
+{% endblock %}

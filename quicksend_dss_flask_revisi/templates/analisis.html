@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}CLO1 · Identifikasi Permasalahan{% endblock %}
+{% block content %}
+<section class="grid-2">
+  <div class="card">
+    <h3>Latar belakang</h3>
+    <p>PT QuickSend Indonesia melayani pengiriman paket e-commerce di wilayah Bandung Raya. Permasalahan utama yang perlu diselesaikan adalah peningkatan biaya pengiriman, keterlambatan, utilisasi kendaraan yang belum optimal, dan pengaruh kemacetan terhadap konsistensi waktu kirim.</p>
+    <div class="callout">Keputusan bisnis utama: memilih skenario distribusi yang mampu menurunkan biaya, meningkatkan ketepatan waktu, dan memaksimalkan kendaraan.</div>
+  </div>
+  <div class="card">
+    <h3>Data yang tersedia</h3>
+    <ul class="clean-list">
+      <li>500 record pengiriman</li>
+      <li>Lokasi pelanggan: latitude dan longitude</li>
+      <li>Demand, kendaraan, kapasitas kendaraan, driver</li>
+      <li>Distance, travel time, traffic index, fuel consumption</li>
+      <li>Delivery cost, delivery window, priority level</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Permasalahan yang ditemukan</h3>
+  <div class="problem-grid">
+    {% for p in problem_points %}
+    <div class="problem-card"><span>0{{ loop.index }}</span><p>{{ p }}</p></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h3>KPI utama yang harus diperbaiki</h3>
+    <table>
+      <thead><tr><th>KPI</th><th>Arah</th><th>Alasan</th></tr></thead>
+      <tbody>
+      {% for k in kpi_list %}
+        <tr><td>{{ k.name }}</td><td><span class="tag">{{ k.focus }}</span></td><td>{{ k.reason }}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="card">
+    <h3>Faktor paling berpengaruh</h3>
+    {% for f in factors %}
+    <div class="bar-row">
+      <div><strong>{{ f.feature }}</strong><span>{{ '%.3f'|format(f.score) }}</span></div>
+      <div class="bar"><i style="width: {{ f.width }}%"></i></div>
+    </div>
+    {% endfor %}
+    <p class="hint">Nilai menunjukkan korelasi absolut terhadap Delivery_Cost pada data numerik.</p>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Keputusan</h3>
+  <p>Berdasarkan KPI dan hasil what-if, keputusan yang direkomendasikan adalah menerapkan <strong>{{ best['Scenario'] }}</strong> karena memiliki final score tertinggi, penghematan biaya paling besar, dan penurunan risiko operasional paling baik.</p>
+</section>
+{% endblock %}

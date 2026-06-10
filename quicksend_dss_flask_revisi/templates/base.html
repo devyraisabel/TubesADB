@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QuickSend DSS Flask Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">Q</div>
+      <div>
+        <h1>QuickSend</h1>
+        <p>DSS Dashboard</p>
+      </div>
+    </div>
+    <nav>
+      <a class="{{ 'active' if page == 'home' else '' }}" href="/">Dashboard</a>
+      <a class="{{ 'active' if page == 'analisis' else '' }}" href="/analisis">CLO1 Analisis</a>
+      <a class="{{ 'active' if page == 'model' else '' }}" href="/model">CLO2 Model</a>
+      <a class="{{ 'active' if page == 'skenario' else '' }}" href="/skenario">What-if</a>
+      <a class="{{ 'active' if page == 'simulator' else '' }}" href="/simulator">Simulator</a>
+      <a class="{{ 'active' if page == 'rekomendasi' else '' }}" href="/rekomendasi">CLO3 Rekomendasi</a>
+      <a class="{{ 'active' if page == 'data' else '' }}" href="/data">Data</a>
+    </nav>
+    <div class="side-note">
+      <strong>Output tugas besar</strong>
+      <span>CLO1 + CLO2 + CLO3 + Dashboard pendukung keputusan.</span>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Kasus 3 · Last Mile Delivery Optimization</p>
+        <h2>{% block title %}{% endblock %}</h2>
+      </div>
+      <div class="status-pill"><span></span> Flask aktif</div>
+    </header>
+    {% block content %}{% endblock %}
+  </main>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>

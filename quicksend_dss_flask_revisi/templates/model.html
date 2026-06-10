@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}CLO2 · Formulasi Model Matematika{% endblock %}
+{% block content %}
+<section class="card">
+  <h3>Model yang digunakan: Capacitated Vehicle Routing Problem (CVRP)</h3>
+  <p>Model prescriptive yang dipakai adalah CVRP karena masalah QuickSend berkaitan dengan penentuan rute kendaraan dari depot ke banyak pelanggan dengan kapasitas kendaraan terbatas.</p>
+</section>
+
+<section class="grid-3">
+  <div class="card formula-card">
+    <span>Variabel keputusan</span>
+    <h3>x<sub>ijk</sub></h3>
+    <p>Bernilai 1 jika kendaraan k bergerak dari node i ke node j, dan 0 jika tidak.</p>
+  </div>
+  <div class="card formula-card">
+    <span>Variabel muatan</span>
+    <h3>q<sub>ik</sub></h3>
+    <p>Jumlah permintaan yang dilayani kendaraan k pada pelanggan i.</p>
+  </div>
+  <div class="card formula-card">
+    <span>Parameter</span>
+    <h3>c<sub>ij</sub>, d<sub>i</sub>, Q<sub>k</sub></h3>
+    <p>Biaya/jarak antar node, demand pelanggan, dan kapasitas kendaraan.</p>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="card">
+    <h3>Fungsi tujuan</h3>
+    <div class="math-box">Min Z = Σ<sub>k</sub> Σ<sub>i</sub> Σ<sub>j</sub> c<sub>ij</sub> x<sub>ijk</sub></div>
+    <p>Tujuan model adalah meminimalkan total biaya distribusi yang dipengaruhi jarak, waktu, kemacetan, dan konsumsi BBM.</p>
+  </div>
+  <div class="card">
+    <h3>Kendala operasional</h3>
+    <ul class="clean-list numbered">
+      <li>Setiap pelanggan harus dikunjungi tepat satu kali.</li>
+      <li>Total demand dalam satu rute tidak boleh melebihi kapasitas kendaraan.</li>
+      <li>Rute kendaraan harus dimulai dan berakhir di depot.</li>
+      <li>Keseimbangan aliran: kendaraan yang masuk ke node harus keluar dari node yang sama.</li>
+      <li>Subtour elimination agar rute tidak terpecah menjadi siklus kecil.</li>
+      <li>Prioritas dan time window diperhatikan sebagai kebijakan tambahan.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card">
+  <h3>Output model prescriptive</h3>
+  <p>Output yang digunakan dalam dashboard adalah skenario rute dan kebijakan distribusi. Skenario kemudian dibandingkan menggunakan weighted decision score berdasarkan biaya, waktu tempuh, konsumsi BBM, utilisasi kendaraan, dan risiko keterlambatan.</p>
+</section>
+{% endblock %}
